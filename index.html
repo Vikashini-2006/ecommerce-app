@@ -1,0 +1,156 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Demo</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f5f5f5;
+}
+
+header{
+    background:#111;
+    color:#fff;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.container{
+    padding:20px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 5px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+button{
+    padding:8px 12px;
+    background:#111;
+    color:white;
+    border:none;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.cart{
+    background:white;
+    padding:15px;
+    margin-top:20px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My E-Commerce Store</h1>
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('products')">Products</a>
+        <a onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+    <h2>Welcome 👋</h2>
+    <p>Simple E-Commerce demo project (GitHub Pages ready)</p>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" style="display:none;">
+    <h2>Products</h2>
+    <div class="products" id="productList"></div>
+</div>
+
+<!-- CART -->
+<div id="cart" style="display:none;">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+</div>
+
+</div>
+
+<script>
+const products = [
+    {id:1, name:"Laptop", price:55000},
+    {id:2, name:"Mobile", price:20000},
+    {id:3, name:"Headphones", price:3000},
+    {id:4, name:"Watch", price:5000}
+];
+
+let cart = [];
+
+function showPage(page){
+    document.getElementById("home").style.display="none";
+    document.getElementById("products").style.display="none";
+    document.getElementById("cart").style.display="none";
+
+    document.getElementById(page).style.display="block";
+}
+
+function loadProducts(){
+    const list = document.getElementById("productList");
+    list.innerHTML = "";
+
+    products.forEach(p=>{
+        list.innerHTML += `
+        <div class="card">
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>`;
+    });
+}
+
+function addToCart(id){
+    const item = products.find(p=>p.id===id);
+    cart.push(item);
+    document.getElementById("cartCount").innerText = cart.length;
+    renderCart();
+}
+
+function renderCart(){
+    const cartDiv = document.getElementById("cartItems");
+    cartDiv.innerHTML = "";
+
+    cart.forEach((c,i)=>{
+        cartDiv.innerHTML += `
+        <div class="cart">
+            ${c.name} - ₹${c.price}
+        </div>`;
+    });
+}
+
+loadProducts();
+showPage("home");
+</script>
+
+</body>
+</html>
+```
